@@ -1,4 +1,29 @@
+> [!WARNING]
+> **Pixel 0.4.0 is a work in progress. It does not work reliably for every request.**
+> Voice recognition can mishear you. If Pixel misses a command, it may answer with instructions instead of performing the action. Try the examples below in a disposable project folder first. Check the actual result before relying on it.
+
 # Pixel
+
+## What works, what needs setup and what is missing
+
+| Feature | Status | What to expect in 0.4.0 |
+| --- | --- | --- |
+| Installation and updates | Tested on Windows x64 | The installer, in-place upgrade, task persistence and uninstall passed Windows CI. Windows may warn about the unsigned publisher. Portable and Developer builds require manual downloads. |
+| Desktop companion | Available | Click, drag or throw the character, or configure a shortcut. A conflicting shortcut or missing microphone permission can interrupt activation. |
+| Voice and text | Limited | Bundled Whisper transcribes English locally. Pausing can submit a request early. Names, punctuation and filenames can be wrong. Type the command if speech fails. |
+| Folders and files | Available with permission | Create, search, rename and edit supported files in allowed folders. A multi-file operation can leave a partial folder. A protected path or an existing filename can block a request. |
+| Coding and undo | Limited | Node.js and Python starters and exact text changes work locally. AI edits require a model and a saved text file up to 14,000 bytes. Undo covers one recent supported edit in the same session. |
+| VS Code | Requires setup | Opening files and projects requires VS Code. Active-file requests need Pixel Editor Link, a restart and a saved local tab. Unsaved changes or a tab switch can cancel an edit. |
+| Browsers and app launching | Limited | Brave, Chrome, Edge and Firefox commands expect standard installs. Other apps must match Windows registrations. Pixel can request a launch without knowing whether the page finished loading. |
+| Windows controls and Paint | Experimental | Named buttons require an accessible, unambiguous window. Paint uses preset cat and face strokes on a fresh canvas. Live drawing has not been verified across Paint versions. |
+| Chat and planning | Requires setup | Use Ollama with a downloaded model or connect a compatible chat API. Model quality and provider compatibility vary. Saving a plan records tasks without executing them. |
+| Tasks and Git | Available | Task history survives restarts. Interrupted tasks are marked failed. Git inspections are limited to five approved read-only commands. |
+| Privacy and offline use | Depends on settings | Local commands and dictation work offline. External AI, searches and updates need connectivity. External AI receives submitted text and approved context. Personal access can allow edits without another prompt. |
+| Website | Available | Product tour, offline page caching and a Windows download link. The browser demo does not listen to your microphone or control your PC. |
+
+**Unsupported in this release** — macOS and Linux desktop installers, general screen understanding, unrestricted control of arbitrary apps, automatic execution of entire plans, guaranteed multi-step conversations, multilingual bundled dictation and multi-level undo.
+
+[See what was tested](#verification-and-limitations) · [Setup and troubleshooting](GUIDE.md) · [Report a problem](https://github.com/merodev-coder/PIXEL/issues)
 
 **A local-first Windows assistant for developers** · Personal project · Windows x64 · Preview 0.4.0
 
